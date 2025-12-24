@@ -1,0 +1,14 @@
+<resources>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
+    <dimen name="alarm_image_height">300dp</dimen>
+    <dimen name="package_spacing">8dp</dimen>
+    <dimen name="recycler_header_height">270dp</dimen>
+    <dimen name="target_package_position">100dp</dimen>
+    <dimen name="package_spacing_horizontal">0dp</dimen>
+    <dimen name="list_start_offset">150dp</dimen>
+    <dimen name="package_width">100dp</dimen>
+    <!-- Home页面相关尺寸 -->
+    <dimen name="grid_cell_spacing">4dp</dimen>
+</resources>

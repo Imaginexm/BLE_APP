@@ -1,0 +1,4 @@
+pillBoxId,ownerUserId,nickname,batteryLevel,isConnected,daysRemaining
+pb_001,user_001,晓静,80,true,15
+pb_002,user_002,哈哈,95,true,20
+pb_003,user_003,啦啦,60,true,7

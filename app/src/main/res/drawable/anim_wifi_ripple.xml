@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 最外层的、最透明的圆 -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#33007BFF" /> <!-- 33 是透明度, 后面是颜色代码 -->
+            <size
+                android:width="200dp"
+                android:height="200dp" />
+        </shape>
+    </item>
+
+    <!-- 中间的圆 -->
+    <item
+        android:left="25dp"
+        android:right="25dp"
+        android:top="25dp"
+        android:bottom="25dp">
+        <shape android:shape="oval">
+            <solid android:color="#66007BFF" />
+        </shape>
+    </item>
+
+    <!-- 最内层的、最不透明的圆 -->
+    <item
+        android:left="50dp"
+        android:right="50dp"
+        android:top="50dp"
+        android:bottom="50dp">
+        <shape android:shape="oval">
+            <solid android:color="#99007BFF" />
+        </shape>
+    </item>
+
+</layer-list>

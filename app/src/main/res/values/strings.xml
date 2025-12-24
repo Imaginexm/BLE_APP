@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">YHBLE</string>
+    <string name="title_home">主页</string>
+    <string name="title_cfgnet">配网</string>
+    <string name="title_set">设置</string>
+    <string name="title_chat">聊天</string>
+    <string name="title_devices">其他设备</string>
+    <string name="title_record">异常记录</string>
+</resources>

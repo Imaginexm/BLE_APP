@@ -1,0 +1,4 @@
+medicationId,name,dosePerTime,timesPerDay,mealRelation,displayInstruction,iconResourceName
+med_001,阿莫西林胶囊,2,2,饭后,"每日2粒 一日两次 饭后",ic_med_amoxicillin
+med_002,吃了就好片,2,2,饭后,"每日2片 一日两次 饭后",ic_med_placebo
+med_003,降压片,3,1,饭前,"每日3片 每日一次 饭前",ic_med_hypertension

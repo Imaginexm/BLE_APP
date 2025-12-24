@@ -1,0 +1,2 @@
+medicationId,name,dosePerTime,timesPerDay,mealRelation,displayInstruction,iconResourceName
+med_001,阿莫西林胶囊,2,2,饭后,"每日2粒, 一日两次, 饭后",ic_med_amoxicillin

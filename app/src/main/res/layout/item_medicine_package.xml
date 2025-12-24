@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="100dp"
+    android:layout_height="200dp"
+    android:layout_margin="10dp"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="0dp"
+    android:background="@android:color/transparent">
+
+    <!-- 服药时间 -->
+    <TextView
+        android:id="@+id/tvTakeTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textColor="@android:color/black"
+        android:text="07:00"
+        android:layout_marginBottom="4dp"/>
+
+    <!-- 状态方块 - 添加圆角和阴影 -->
+    <FrameLayout
+        android:id="@+id/flStatusBlock"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:elevation="2dp">
+        <!--        android:background="@drawable/rounded_square_bg"-->
+        <ImageView
+            android:id="@+id/ivStatusIcon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:visibility="invisible"/>
+    </FrameLayout>
+
+    <!-- 已取药按钮 -->
+    <Button
+        android:id="@+id/btnTaken"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="已取药"
+        android:textSize="12sp"
+        android:backgroundTint="@color/purple_500"
+        android:textColor="@android:color/white"
+        android:visibility="gone"
+        android:layout_marginTop="4dp"/>
+</LinearLayout>

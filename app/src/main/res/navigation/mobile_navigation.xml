@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/navigation_login">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.mwn.yhble.ui.home.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home">
+    </fragment>
+
+    <!-- 启用CfgNet Fragment -->
+    <fragment
+        android:id="@+id/navigation_cfgnet"
+        android:name="com.mwn.yhble.ui.cfgnet.CfgNetFragment"
+        android:label="@string/title_cfgnet"
+        tools:layout="@layout/fragment_cfg_net" />
+
+    <!-- 临时注释其他不存在的Fragment -->
+    <!--
+    <fragment
+        android:id="@+id/navigation_set"
+        android:name="com.mwn.yhble.ui.set.SetFragment"
+        android:label="@string/title_set"
+        tools:layout="@layout/fragment_set" />
+
+    <fragment
+        android:id="@+id/navigation_chat"
+        android:name="com.mwn.yhble.ui.chat.ChatFragment"
+        android:label="@string/title_chat"
+        tools:layout="@layout/fragment_chat" />
+
+    <fragment
+        android:id="@+id/navigation_record"
+        android:name="com.mwn.yhble.ui.record.RecordFragment"
+        android:label="@string/title_record"
+        tools:layout="@layout/fragment_record" />
+    -->
+
+    <!-- 当前可用的Fragment -->
+    <fragment
+        android:id="@+id/navigation_devices"
+        android:name="com.mwn.yhble.ui.devices.DevicesFragment"
+        android:label="@string/title_devices"
+        tools:layout="@layout/fragment_devices" />
+
+    <!-- 登录Fragment -->
+    <fragment
+        android:id="@+id/navigation_login"
+        android:name="com.mwn.yhble.ui.login.LoginFragment"
+        android:label="登录"
+        tools:layout="@layout/fragment_login" />
+</navigation>

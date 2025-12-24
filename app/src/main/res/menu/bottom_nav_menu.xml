@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/navigation_home"
+        android:icon="@drawable/ic_home_black_24dp"
+        android:title="@string/title_home" />
+
+    <!-- <item
+        android:id="@+id/navigation_devices"
+        android:icon="@drawable/ic_nav_devices_black_24dp"
+        android:title="@string/title_devices" /> -->
+
+    <item
+        android:id="@+id/navigation_cfgnet"
+        android:icon="@drawable/ic_link"
+        android:title="@string/title_cfgnet" />
+
+    <!-- 登录页面（调试用） -->
+    <item
+        android:id="@+id/navigation_login"
+        android:icon="@drawable/ic_lock"
+        android:title="登录" /> 
+
+</menu>

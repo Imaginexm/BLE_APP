@@ -1,0 +1,4 @@
+prescriptionId,boundPillBoxId,name,effectiveDateStart,effectiveDateEnd,isActive,dataFileName,reminderTimes
+presc_001,pb_001,"协和王医生11月处方",2025-11-01,2025-12-31,true,presc_001_meds.csv,早餐前:07:30|早餐后:08:00|晚餐后:18:30
+presc_002,pb_002,"社区李医生10月感冒药",2025-11-01,2025-12-31,true,presc_002_meds.csv,早餐后:08:00|晚餐后:18:30
+presc_003,pb_002,"张医生高血压常规药",2025-01-01,2025-12-31,false,presc_003_meds.csv,早餐前:07:30|晚餐后:18:00
