@@ -64,6 +64,15 @@ public class SetTimeBottomSheet extends BottomSheetDialogFragment {
             // 打印日志验证一下
             System.out.println("DEBUG: 弹窗传出的数据: " + currentTimes);
 
+            // 校验时间顺序约束（例如：早餐前 < 早餐后 < 晚餐后）
+            if (!validateTimeOrder()) {
+                // 如果校验失败，不关闭弹窗，提示用户
+                if (getContext() != null) {
+                    android.widget.Toast.makeText(getContext(), "请确保：早餐前 < 早餐后，并且早餐后 < 晚餐后", android.widget.Toast.LENGTH_LONG).show();
+                }
+                return;
+            }
+
             if (onSave != null) {
                 onSave.onSave(currentTimes);
             }
@@ -175,6 +184,46 @@ public class SetTimeBottomSheet extends BottomSheetDialogFragment {
             String newTime = String.format("%02d:%02d", binding.pickerHour.getValue(), binding.pickerMinute.getValue());
             currentTimes.put(currentSlot, newTime);
             System.out.println("DEBUG: 更新 Map -> " + currentSlot + " : " + newTime);
+        }
+    }
+
+    // 校验时间顺序约束
+    private boolean validateTimeOrder() {
+        try {
+            // 辅助：把 "HH:mm" 解析为从午夜起的分钟数
+            java.util.function.Function<String, Integer> toMinutes = t -> {
+                if (t == null || !t.contains(":")) return null;
+                String[] p = t.split(":");
+                try {
+                    int h = Integer.parseInt(p[0]);
+                    int m = Integer.parseInt(p[1]);
+                    return h * 60 + m;
+                } catch (Exception ex) {
+                    return null;
+                }
+            };
+
+            Integer breakfastBefore = null;
+            Integer breakfastAfter = null;
+            Integer dinnerAfter = null;
+
+            if (currentTimes.containsKey("早餐前")) breakfastBefore = toMinutes.apply(currentTimes.get("早餐前"));
+            if (currentTimes.containsKey("早餐后")) breakfastAfter = toMinutes.apply(currentTimes.get("早餐后"));
+            if (currentTimes.containsKey("晚餐后")) dinnerAfter = toMinutes.apply(currentTimes.get("晚餐后"));
+
+            // 校验：早餐前 < 早餐后
+            if (breakfastBefore != null && breakfastAfter != null) {
+                if (breakfastBefore >= breakfastAfter) return false;
+            }
+
+            // 校验：早餐后 < 晚餐后
+            if (breakfastAfter != null && dinnerAfter != null) {
+                if (breakfastAfter >= dinnerAfter) return false;
+            }
+
+            return true;
+        } catch (Exception e) {
+            return false;
         }
     }
 

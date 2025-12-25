@@ -67,7 +67,54 @@
         android:layout_height="0dp"
         android:layout_marginTop="16dp"
         app:layout_constraintTop_toBottomOf="@+id/text_view_connection_status"
-        app:layout_constraintBottom_toTopOf="@+id/dots_indicator" />
+        app:layout_constraintBottom_toTopOf="@+id/debug_window_container" />
+
+    <!-- 2.5. 调试窗口（仅 DEBUG_MODE=true 时显示） -->
+    <LinearLayout
+        android:id="@+id/debug_window_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:background="@android:color/darker_gray"
+        android:padding="8dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@+id/view_pager_pillbox"
+        app:layout_constraintBottom_toTopOf="@+id/dots_indicator"
+        app:layout_constraintHeight_percent="0.3">
+
+        <!-- 调试窗口标题 -->
+        <TextView
+            android:id="@+id/debug_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="蓝牙调试日志"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:paddingBottom="4dp" />
+
+        <!-- 可滑动的日志容器 -->
+        <ScrollView
+            android:id="@+id/debug_scroll_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="4dp"
+            android:background="@android:color/black"
+            android:padding="4dp">
+
+            <TextView
+                android:id="@+id/debug_log_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="等待数据..."
+                android:textColor="@android:color/holo_green_light"
+                android:textSize="9sp"
+                android:textIsSelectable="true"
+                android:typeface="monospace"
+                android:padding="4dp" />
+        </ScrollView>
+    </LinearLayout>
 
     <!-- 3. 底部的页面指示器 (小圆点) -->
     <com.tbuonomo.viewpagerdotsindicator.DotsIndicator

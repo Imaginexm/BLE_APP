@@ -36,6 +36,13 @@ import com.mwn.yhble.utils.MyUtils;
 import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
+import java.util.Date;
+import java.text.SimpleDateFormat;
+import java.util.TimeZone;
+
+// 调试模式相关导入
+import com.mwn.yhble.config.DebugConfig;
+import com.mwn.yhble.debug.BleDebugLogger;
 
 public class HomeFragment extends Fragment {
     private static final String TAG = "HomeFragment";
@@ -49,6 +56,9 @@ public class HomeFragment extends Fragment {
     private boolean isStartCheckBleStatus = false;
     private boolean isReconnecting = false;
     private boolean isBleConnected = false;
+    
+    // 调试模式相关变量
+    private BleDebugLogger debugLogger;
     
     // 权限相关
     private static final int PERMISSION_REQUEST_CODE = 1;
@@ -96,6 +106,9 @@ public class HomeFragment extends Fragment {
         setupViewPager();
         setupClickListeners();
         observeViewModel();
+        
+        // 初始化调试窗口
+        setupDebugWindow();
         
         // 连接DotsIndicator到ViewPager2
         binding.dotsIndicator.setViewPager2(binding.viewPagerPillbox);
@@ -200,6 +213,11 @@ public class HomeFragment extends Fragment {
         viewModel.getReceivedData().observe(getViewLifecycleOwner(), data -> {
             if (data != null) {
                 Log.d(TAG, "收到数据: " + MyUtils.bytesToHexString(data));
+                
+                if (DebugConfig.DEBUG_MODE && debugLogger != null) {
+                    debugLogger.addLog("RECV", data);
+                    updateDebugWindow();
+                }
             }
         });
         
@@ -207,6 +225,30 @@ public class HomeFragment extends Fragment {
         viewModel.getSendData().observe(getViewLifecycleOwner(), data -> {
             if (data != null) {
                 Log.d(TAG, "发送数据: " + MyUtils.bytesToHexString(data));
+
+                if (DebugConfig.DEBUG_MODE && debugLogger != null) {
+                    debugLogger.addLog("SEND", data);
+
+                    // 如果是闹钟命令，解析时间并追加可读时间到调试窗口
+                    try {
+                        if (data.length >= 8 && data[2] == (byte) 0x30) { // CMD_ALARM_CLOCK
+                            // 按协议：packet[3]=enable, packet[4..7]=timestamp(4 bytes big-endian)
+                            long ts = ((data[4] & 0xFFL) << 24) | ((data[5] & 0xFFL) << 16) | ((data[6] & 0xFFL) << 8) | (data[7] & 0xFFL);
+                            Date date = new Date(ts * 1000L);
+                            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                            String local = sdf.format(date);
+                            sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+                            String utc = sdf.format(date);
+
+                            String info = String.format("Alarm time -> ts=%d UTC=%s Local=%s", ts, utc, local);
+                            debugLogger.addLog("SEND-TIME", info);
+                        }
+                    } catch (Exception e) {
+                        Log.w(TAG, "解析闹钟时间失败", e);
+                    }
+
+                    updateDebugWindow();
+                }
             }
         });
         
@@ -221,7 +263,7 @@ public class HomeFragment extends Fragment {
     }
 
     /**
-     * 提取出来的显示弹窗方法，包含保存逻辑
+     * 显示设置时间弹窗的方法，包含保存逻辑
      */
     private void showSetTimeDialog(String pillBoxName, Map<String, String> timesMap) {
         SetTimeBottomSheet sheet = new SetTimeBottomSheet(
@@ -270,6 +312,40 @@ public class HomeFragment extends Fragment {
     }
 
     // ========== 蓝牙相关方法 ==========
+
+    /**
+     * 初始化调试窗口
+     * 根据 DebugConfig.DEBUG_MODE 决定是否显示调试窗口
+     */
+    private void setupDebugWindow() {
+        if (DebugConfig.DEBUG_MODE) {
+            // 显示调试窗口
+            binding.debugWindowContainer.setVisibility(View.VISIBLE);
+            debugLogger = new BleDebugLogger();
+            Log.d(TAG, "调试模式已启用");
+        } else {
+            // 隐藏调试窗口
+            binding.debugWindowContainer.setVisibility(View.GONE);
+            Log.d(TAG, "调试模式已关闭");
+        }
+    }
+
+    /**
+     * 更新调试窗口的日志显示
+     * 自动滚动到最新日志
+     */
+    private void updateDebugWindow() {
+        if (!DebugConfig.DEBUG_MODE || debugLogger == null) {
+            return;
+        }
+
+        binding.debugLogText.setText(debugLogger.getFormattedLog());
+        
+        // 自动滚动到底部（最新的日志）
+        binding.debugScrollView.post(() -> {
+            binding.debugScrollView.fullScroll(ScrollView.FOCUS_DOWN);
+        });
+    }
 
     private void checkPermissions() {
         List<String> permissionsNeeded = new ArrayList<>();
